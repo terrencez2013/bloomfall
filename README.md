@@ -71,3 +71,4 @@ Boss identity update: the Guardian charges with a shockwave; the Thorn Queen gro
 Multihit now adds one base-damage unit on each successive hit: 1x, 2x, 3x, 4x, 5x. The per-enemy five-hit-per-second limit and one-second reset remain. Enemy bodies now separate from the flower based on mass, and fast dash movement is stopped at contact to prevent tunneling.
 Hit sounds are now softer mulch-like crunches, synthesized from short noise grains with a warm low-pass filter. Master hit volume is reduced from 0.16 to 0.055. Mute controls are unchanged.
 Sound is quieter again: master level is 0.025. Petal breaks now play a brief falling electronic tone; ordinary hits retain the soft mulch crunch. Muting silences both.
+Mossback Titan knockback now adds 5 base impact damage to its contact shoves and stomp shockwaves, scaled by garden difficulty. The bonus is part of the same hit and respects the existing per-enemy hit timer and additive multihit rules.

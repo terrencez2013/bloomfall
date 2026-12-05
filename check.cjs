@@ -177,8 +177,16 @@ enemies=[rush];resolvePlayerCollisions();if(Math.hypot(player.x-rush.x,player.y-
 console.log('PASS: solid player/enemy bodies, wall separation, and fast-dash tunneling prevention');
 s.loadout=[{t:0,r:0}];clearArena();soundMuted=false;const tonesBefore=toneStarts;damagePetal(0,1);if(toneStarts!==tonesBefore)throw Error('Nonlethal damage played a break tone');damagePetal(0,10000);if(toneStarts!==tonesBefore+1)throw Error('Petal break tone missing');damagePetal(0,10000);if(toneStarts!==tonesBefore+1)throw Error('Broken petal repeated its tone');soundMuted=true;playPetalBreakSound();if(toneStarts!==tonesBefore+1)throw Error('Muted break tone played');soundMuted=false;s.loadout=[{t:18,r:0}];clearArena();damagePetal(0,Infinity);if(toneStarts!==tonesBefore+1)throw Error('Unbreakable petal played a break tone');
 console.log('PASS: lower sound volume, electronic tone only when a petal breaks, and mute support');
+s.garden=1;s.wave=1;s.level=1;s.research=fresh().research;s.loadout=[{t:0,r:0}];clearArena();hp=maxHP();keys={};
+const impactTitan={boss:true,kind:3,hp:1000,max:1000,damageScale:1};
+if(knockbackImpactDamage(impactTitan)!==5||knockbackImpactDamage({boss:true,kind:0})!==0||knockbackImpactDamage({boss:false,kind:3})!==0)throw Error('Titan-only impact bonus');
+bossField(impactTitan,'stomp',player.x-50,player.y,200,0,2);const beforeTitanImpact=hp,beforeTitanPush=player.x;updateBossFields(.2);
+if(beforeTitanImpact-hp!==25||player.x<=beforeTitanPush)throw Error('Titan stomp must push and deal five extra base damage');
+const beforeBlockedImpact=hp;updateBossFields(.001);if(hp!==beforeBlockedImpact)throw Error('Impact bypassed per-enemy hit limit');
+console.log('PASS: Titan knockback adds small impact damage and keeps the per-enemy hit timer');
 save();console.log('PASS: combat, drawing, six boss transitions, inventory, XP, research rendering, rebirth and saving');
 `,box);
+
 
 
 
