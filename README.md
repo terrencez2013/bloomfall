@@ -73,3 +73,5 @@ Hit sounds are now softer mulch-like crunches, synthesized from short noise grai
 Sound is quieter again: master level is 0.025. Petal breaks now play a brief falling electronic tone; ordinary hits retain the soft mulch crunch. Muting silences both.
 Mossback Titan knockback now adds 5 base impact damage to its contact shoves and stomp shockwaves, scaled by garden difficulty. The bonus is part of the same hit and respects the existing per-enemy hit timer and additive multihit rules.
 Enemy knockback resistance now grows with body size, maximum health, elite/champion tier, and boss status. Ramroot ignores half of this resistance while retaining its stronger base shove. Wounding a mob does not reduce its resistance.
+
+Queen of Thorns ground thorns and thorn projectiles now deal twice their previous damage. Enemy projectiles pass through petals without damaging or being blocked by them, and still hit the flower.

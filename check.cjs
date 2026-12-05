@@ -18,8 +18,9 @@ click({equip:'1,0'});click({equip:'1,0'});const owned=s.loadout.filter(p=>p.t===
 clearArena();damagePetal(0,1e6);if(petalLife(0).hp!==0||petalLife(0).cool!==4)throw Error('Petal break');
 spawnClock=100;for(let i=0;i<450;i++)update(.02);if(petalLife(0).cool!==0||petalLife(0).hp!==petalHP(s.loadout[0]))throw Error('Petal regrowth');
 for(let i=0;i<10;i++)addPetal(2,0);click({fuse:'2,0'});craftBatch(true);if(!item(2,1)||item(2,0).n!==0)throw Error('Fusion');
-clearArena();angle=0;shots=[{x:player.x+57,y:player.y,vx:0,vy:0,life:5,r:5}];const healthBefore=petalLife(0).hp;update(.001);if(shots.length!==0||petalLife(0).hp>=healthBefore)throw Error('Petal projectile interception');
-console.log('PASS: inventory pause, equip limits, swap cooldown, break/regrowth, fusion and projectile blocking');
+clearArena();angle=0;shots=[{x:player.x+57,y:player.y,vx:0,vy:0,life:5,r:5}];const healthBefore=petalLife(0).hp;update(.001);if(shots.length!==1||petalLife(0).hp<healthBefore)throw Error('Projectiles must pass through petals without damaging them');
+shots[0].x=player.x;shots[0].y=player.y;hp=maxHP();const projectileHP=hp;update(.001);if(shots.length!==0||projectileHP-hp!==19)throw Error('Unblocked projectile must still damage flower');
+console.log('PASS: inventory pause, equip limits, swap cooldown, break/regrowth, fusion and projectiles passing through petals');
 // Five-petal crafting protects equipped copies and creates no items with insufficient stock.
 s.bestLevel=1;s.research.slots=0;s.inventory=[{t:0,r:0,n:9}];s.loadout=Array.from({length:5},()=>({t:0,r:0}));recipe=[0,0];craftBatch(true);if(item(0,1))throw Error('Craft used equipped petals');addPetal(0,0);craftBatch(false);if(item(0,0).n!==5||item(0,1).n!==1)throw Error('Craft accounting');
 s.bestLevel=1;s.research.slots=0;s.level=4;s.xp=0;xp(needXP());if(slotCount()!==6||s.loadout.length!==6)throw Error('Level slot unlock');s.level=1;if(slotCount()!==6)throw Error('Permanent milestone');s.bestLevel=100;s.research.slots=100;syncSlots();if(slotCount()!==20||s.loadout.length!==20)throw Error('Slot cap');
@@ -189,6 +190,12 @@ if(petalKnockback(ordinaryPetal,smallMob)<=petalKnockback(ordinaryPetal,largeMob
 const normalFraction=petalKnockback(ordinaryPetal,strongMob)/32,ramFraction=petalKnockback(ramPetal,strongMob)/155;if(Math.abs((1-ramFraction)-(1-normalFraction)*.5)>1e-10)throw Error('Ramroot must halve resistance');
 if(petalKnockback(ordinaryPetal,{...strongMob,hp:1})!==petalKnockback(ordinaryPetal,{...strongMob,hp:600}))throw Error('Wounding mob changed its resistance');
 console.log('PASS: size and strength reduce knockback, Ramroot halves resistance, and resistance stays stable when wounded');
+clearArena();s.garden=1;s.wave=1;s.loadout=[{t:0,r:0}];keys={};hp=maxHP();
+const thornQueen={kind:1,hp:1000,max:1000,x:player.x-200,y:player.y,attackRound:0,damageScale:1};
+bossField(thornQueen,'thorns',player.x,player.y,40,0,2);const thornHP=hp;updateBossFields(.01);if(thornHP-hp!==28)throw Error('Queen ground thorns must deal double damage');
+bossFields=[];bossSpecial(thornQueen,200,0,200);if(shots.length!==3||shots.some(p=>p.damage!==38))throw Error('Queen thorn fans must deal double damage');
+bossFields=[];shots=[{...shots[0],x:player.x,y:player.y,vx:0,vy:0,owner:{}}];hp=maxHP();spawnClock=100;const fanHP=hp;update(.001);if(fanHP-hp!==38)throw Error('Queen projectile damage not applied');
+console.log('PASS: Queen thorn patches and thorn projectiles deal double damage');
 save();console.log('PASS: combat, drawing, six boss transitions, inventory, XP, research rendering, rebirth and saving');
 `,box);
 
