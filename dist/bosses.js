@@ -1,6 +1,6 @@
 let bossFields=[];
 function bossField(owner,type,x,y,r,delay=.8,life=2.5){bossFields.push({owner,type,x:Math.max(30,Math.min(w-30,x)),y:Math.max(80,Math.min(h-50,y)),r,delay,life,radius:0});}
-function aimedFan(e,count,speed,spread=.18,damage=19){const angle=Math.atan2(player.y-e.y,player.x-e.x);for(let i=0;i<count;i++){const a=angle+(i-(count-1)/2)*spread;shots.push({x:e.x,y:e.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:4,r:5,owner:e,damage,damageScale:e.damageScale||1});}}
+function aimedFan(e,count,speed,spread=.18,damage=19){const angle=Math.atan2(player.y-e.y,player.x-e.x);for(let i=0;i<count;i++){const a=angle+(i-(count-1)/2)*spread;shots.push({x:e.x,y:e.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:4,r:5,hp:3,maxHP:3,owner:e,damage,damageScale:e.damageScale||1});}}
 function bossDashWarning(e,ax,ay,d){if(d>240||e.charge>0||e.dashWindup>0)return false;e.vx=ax/d*280;e.vy=ay/d*280;e.dashWindup=.5;return true;}
 function bossSpecial(e,ax,ay,d){
   const furious=e.hp/e.max<.4;e.attackRound=(e.attackRound||0)+1;

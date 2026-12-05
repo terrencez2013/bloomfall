@@ -77,3 +77,5 @@ Enemy knockback resistance now grows with body size, maximum health, elite/champ
 Queen of Thorns ground thorns and thorn projectiles now deal twice their previous damage. Enemy projectiles pass through petals without damaging or being blocked by them, and still hit the flower.
 
 All enemy projectile damage is increased by 50%; projectiles pass through petals. The Instructions tab explains experimenting with equipped petals at the start, movement, combat, inventory, crafting, progression, and dodging, and pauses combat while open.
+
+Enemy projectiles have 3 health and lose one per successful player hit. They survive to multihit while overlapping the flower, respect the existing per-owner 0.2-second hit timer and additive combos, and break at zero health or expire normally. Three health dots show durability; petals still cannot block them.

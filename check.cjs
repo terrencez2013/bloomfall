@@ -19,7 +19,7 @@ clearArena();damagePetal(0,1e6);if(petalLife(0).hp!==0||petalLife(0).cool!==4)th
 spawnClock=100;for(let i=0;i<450;i++)update(.02);if(petalLife(0).cool!==0||petalLife(0).hp!==petalHP(s.loadout[0]))throw Error('Petal regrowth');
 for(let i=0;i<10;i++)addPetal(2,0);click({fuse:'2,0'});craftBatch(true);if(!item(2,1)||item(2,0).n!==0)throw Error('Fusion');
 clearArena();angle=0;shots=[{x:player.x+57,y:player.y,vx:0,vy:0,life:5,r:5}];const healthBefore=petalLife(0).hp;update(.001);if(shots.length!==1||petalLife(0).hp<healthBefore)throw Error('Projectiles must pass through petals without damaging them');
-shots[0].x=player.x;shots[0].y=player.y;hp=maxHP();const projectileHP=hp;update(.001);if(shots.length!==0||projectileHP-hp!==28.5)throw Error('Unblocked projectile must still damage flower');
+shots[0].x=player.x;shots[0].y=player.y;hp=maxHP();const projectileHP=hp;update(.001);if(shots.length!==1||shots[0].hp!==2||projectileHP-hp!==28.5)throw Error('Unblocked projectile must still damage flower');
 console.log('PASS: inventory pause, equip limits, swap cooldown, break/regrowth, fusion and projectiles passing through petals');
 // Five-petal crafting protects equipped copies and creates no items with insufficient stock.
 s.bestLevel=1;s.research.slots=0;s.inventory=[{t:0,r:0,n:9}];s.loadout=Array.from({length:5},()=>({t:0,r:0}));recipe=[0,0];craftBatch(true);if(item(0,1))throw Error('Craft used equipped petals');addPetal(0,0);craftBatch(false);if(item(0,0).n!==5||item(0,1).n!==1)throw Error('Craft accounting');
@@ -201,6 +201,14 @@ $('instructions-inventory').onclick();if(!inventoryOpen)throw Error('Instruction
 const instructionsHTML=fsInstructionsHTML;
 if(!instructionsHTML.includes('data-tab="instructions"')||!instructionsHTML.includes('At the beginning of the game')||!instructionsHTML.includes('WASD / arrow keys'))throw Error('Instructions content missing');
 console.log('PASS: Instructions pauses combat, opens inventory, and includes beginner guidance and controls');
+clearArena();s.garden=1;s.wave=1;s.loadout=[{t:0,r:0}];keys={};hp=1000;spawnClock=100;
+const durableShot={x:player.x,y:player.y,vx:0,vy:0,life:5,r:5,hp:3,maxHP:3,damage:10,owner:{}};shots=[durableShot];
+update(.001);if(durableShot.hp!==2||shots.length!==1)throw Error('Projectile must survive first hit');
+const afterFirstShot=hp;update(.1);if(durableShot.hp!==2||hp<afterFirstShot)throw Error('Projectile bypassed hit timer or lost health while blocked');
+update(.1);if(durableShot.hp!==1||durableShot.owner.comboHits!==2)throw Error('Projectile second multihit missing');
+update(.2);if(shots.length||durableShot.hp!==0||durableShot.owner.comboHits!==3)throw Error('Projectile must break on third successful hit');
+shots=[{...durableShot,hp:3,life:.01,x:player.x+100,owner:{}}];update(.02);if(shots.length)throw Error('Projectile lifetime must still expire');
+console.log('PASS: projectile health supports three hits, respects per-owner timing and combos, and expires normally');
 save();console.log('PASS: combat, drawing, six boss transitions, inventory, XP, research rendering, rebirth and saving');
 `,box);
 
