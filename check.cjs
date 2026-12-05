@@ -184,6 +184,11 @@ bossField(impactTitan,'stomp',player.x-50,player.y,200,0,2);const beforeTitanImp
 if(beforeTitanImpact-hp!==25||player.x<=beforeTitanPush)throw Error('Titan stomp must push and deal five extra base damage');
 const beforeBlockedImpact=hp;updateBossFields(.001);if(hp!==beforeBlockedImpact)throw Error('Impact bypassed per-enemy hit limit');
 console.log('PASS: Titan knockback adds small impact damage and keeps the per-enemy hit timer');
+const smallMob={r:13,max:60,tier:0},largeMob={r:32,max:60,tier:0},strongMob={r:32,max:600,tier:1},ordinaryPetal={t:0,r:0},ramPetal={t:11,r:0};
+if(petalKnockback(ordinaryPetal,smallMob)<=petalKnockback(ordinaryPetal,largeMob)||petalKnockback(ordinaryPetal,largeMob)<=petalKnockback(ordinaryPetal,strongMob))throw Error('Larger/stronger mobs must resist more');
+const normalFraction=petalKnockback(ordinaryPetal,strongMob)/32,ramFraction=petalKnockback(ramPetal,strongMob)/155;if(Math.abs((1-ramFraction)-(1-normalFraction)*.5)>1e-10)throw Error('Ramroot must halve resistance');
+if(petalKnockback(ordinaryPetal,{...strongMob,hp:1})!==petalKnockback(ordinaryPetal,{...strongMob,hp:600}))throw Error('Wounding mob changed its resistance');
+console.log('PASS: size and strength reduce knockback, Ramroot halves resistance, and resistance stays stable when wounded');
 save();console.log('PASS: combat, drawing, six boss transitions, inventory, XP, research rendering, rebirth and saving');
 `,box);
 
@@ -223,3 +228,4 @@ save();console.log('PASS: combat, drawing, six boss transitions, inventory, XP, 
 
 
 
+

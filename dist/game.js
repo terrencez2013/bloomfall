@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id),TAU=Math.PI*2;
 const TYPES=[['Daisy','✿','#f9faf0','A balanced little fighter.',1],['Rose','❀','#df8c91','At 70% health or lower, consumes itself to restore 35% max HP. Regrows in 4s.',1.65],['Cactus','✦','#719565','Adds 35 maximum health while equipped, doubled per rarity.',2.1],['Honey','⬡','#deb65e','Sweet rewards: +8% nectar per equipped petal.',.85],['Iris','✧','#a395cd','Quick orbit and a longer reach.',1.3],['Clover','☘','#6da580','Restores health while you explore.',.8],['Frost','❄','#83b9c2','Chills enemies on contact.',1.2],['Lotus','❋','#df9cbd','Rare beauty. Extraordinary damage.',2.8]];
-TYPES.push(['Nightshade','☠','#99bd58','Poisons on contact: 65% petal DPS for 3 seconds.',.8],['Thunderbell','ϟ','#86cbea','On every contact, chains lightning through up to 4 enemies. No cooldown.',.9],['Dandelion','➶','#e7d692','Each active petal gives +8% movement and +15% orbit speed.',.75],['Ramroot','➤','#e4a06b','Repels mobs on contact. Bosses resist knockback.',1.15],['Broodbud','⬢','#ba9bd4','Summons large, heavy beetles that shove enemies aside. Up to 2 per petal.',.5]);
+TYPES.push(['Nightshade','☠','#99bd58','Poisons on contact: 65% petal DPS for 3 seconds.',.8],['Thunderbell','ϟ','#86cbea','On every contact, chains lightning through up to 4 enemies. No cooldown.',.9],['Dandelion','➶','#e7d692','Each active petal gives +8% movement and +15% orbit speed.',.75],['Ramroot','➤','#e4a06b','Powerful shove on contact. Ignores half of enemy knockback resistance.',1.15],['Broodbud','⬢','#ba9bd4','Summons large, heavy beetles that shove enemies aside. Up to 2 per petal.',.5]);
 TYPES.push(['Ember','♨','#ef9364','Contact ignites a 3s burn that spreads damage to nearby mobs.',1.1],['Lodestone','◈','#88b1a8','Doubles pickup reach and pulls nectar to you faster.',.7],['Aegis','◉','#9ab7ed','Each active shield reduces incoming damage by 12%, up to 60%.',.65],['Bloodroot','♥','#d47b8c','Contact damage heals you for 18% of damage dealt.',1.2],['Starburst','✺','#f0c97d','30% chance on hit to release a 220px shockwave for 350% damage. 12.5 base HP.',.85]);
 TYPES.push(['Whirligig','≋','#74d3c4','Unbreakable: infinite health. Adds +35% orbit speed, plus 5% per rarity. Stacks up to +300%.',.7]);
 const RELOAD=8;
@@ -98,7 +98,8 @@ function pushFrom(target,x,y,distance,margin,minY,maxY,fallback=0){
   target.y=Math.max(minY,Math.min(maxY,target.y+(len?dy/len:Math.sin(fallback))*distance));
 }
 
-function petalKnockback(p,e){return (p.t===11?155:32)*(1+Math.min(p.r,7)*.08)*Math.min(1,18/e.r)*(e.boss?.55:1);}
+function mobKnockbackResistance(e){const size=Math.max(1,Math.pow(e.r/18,2)),strength=1+Math.max(0,Math.log2(Math.max(1,(e.max||e.hp||100)/100)))/8,mass=size*strength*(1+(e.tier||0)*.6)*(e.boss?2:1);return 1-1/mass;}
+function petalKnockback(p,e){const resistance=mobKnockbackResistance(e)*(p.t===11?.5:1);return (p.t===11?155:32)*(1+Math.min(p.r,7)*.08)*(1-resistance);}
 function mobPushSpeed(e){return 36+e.r*3.2;}
 function knockbackImpactDamage(e){return e.boss&&e.kind===3?5:0;}
 function stopMobTunnel(e,oldX,oldY,flowerX,flowerY){
@@ -208,3 +209,4 @@ function frame(time){const dt=Math.min(.04,(time-last)/1000||.016);last=time;if(
 
 
 
+

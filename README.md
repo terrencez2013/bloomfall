@@ -72,3 +72,4 @@ Multihit now adds one base-damage unit on each successive hit: 1x, 2x, 3x, 4x, 5
 Hit sounds are now softer mulch-like crunches, synthesized from short noise grains with a warm low-pass filter. Master hit volume is reduced from 0.16 to 0.055. Mute controls are unchanged.
 Sound is quieter again: master level is 0.025. Petal breaks now play a brief falling electronic tone; ordinary hits retain the soft mulch crunch. Muting silences both.
 Mossback Titan knockback now adds 5 base impact damage to its contact shoves and stomp shockwaves, scaled by garden difficulty. The bonus is part of the same hit and respects the existing per-enemy hit timer and additive multihit rules.
+Enemy knockback resistance now grows with body size, maximum health, elite/champion tier, and boss status. Ramroot ignores half of this resistance while retaining its stronger base shove. Wounding a mob does not reduce its resistance.
