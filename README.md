@@ -79,3 +79,5 @@ Queen of Thorns ground thorns and thorn projectiles now deal twice their previou
 All enemy projectile damage is increased by 50%; projectiles pass through petals. The Instructions tab explains experimenting with equipped petals at the start, movement, combat, inventory, crafting, progression, and dodging, and pauses combat while open.
 
 Enemy projectiles have 3 health and lose one per successful player hit. They survive to multihit while overlapping the flower, respect the existing per-owner 0.2-second hit timer and additive combos, and break at zero health or expire normally. Three health dots show durability; petals still cannot block them.
+
+An Instructions shortcut now sits directly above Craft petals beside the arena. The guide emphasizes using inventory to experiment with loadouts and crafting to progress, with direct links to both and the movement, attack, guard, and survival controls.
