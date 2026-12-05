@@ -35,3 +35,5 @@ header{background:#f6fae9;border-bottom-color:#c8dcad}
 .merge-ready .merge-badge{background:#ffdf61;border-color:#d0a92d;color:#544117;box-shadow:0 0 14px #ffdc6b99}
 #collection,#inventory-items{gap:25px;padding:9px}
 #craft-stacks{padding:10px;gap:15px}
+
+.instructions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.instructions-start{border:2px solid #83a45f;background:#eef6df}.instructions-start p,.instructions-grid p,.controls-list{font-size:14px;line-height:1.7}.controls-list{margin:0}.controls-list dt{font-weight:800;margin-top:18px;color:#2d4839}.controls-list dd{margin:4px 0 16px}.instructions-grid h3,.instructions-start h3{font-size:20px}

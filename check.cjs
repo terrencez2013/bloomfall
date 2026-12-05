@@ -3,7 +3,7 @@ const elements=new Map();let handler;
 const noop=()=>{};const ctx=new Proxy({},{get:(_,key)=>key==="createRadialGradient"?()=>({addColorStop:noop}):noop,set:()=>true});
 function el(id){if(!elements.has(id))elements.set(id,{style:{},setAttribute:noop,focus:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:900,height:590}),getContext:()=>ctx,addEventListener:noop,querySelector:()=>el(id+'child')});return elements.get(id);}
 const box={console,Math,JSON,devicePixelRatio:1,document:{getElementById:el,querySelectorAll:()=>[],addEventListener:(type,fn)=>handler=fn},window:{addEventListener:noop},localStorage:{getItem:()=>null,setItem:noop},ResizeObserver:class{observe(){}},requestAnimationFrame:noop,setInterval:noop,setTimeout:noop,clearTimeout:noop};vm.createContext(box);vm.runInContext(fs.readFileSync('dist/gallery.js','utf8'),box);vm.runInContext(fs.readFileSync('dist/abilities.js','utf8'),box);vm.runInContext(fs.readFileSync('dist/mobs.js','utf8'),box);vm.runInContext(fs.readFileSync('dist/bosses.js','utf8'),box);vm.runInContext(fs.readFileSync('dist/audio.js','utf8'),box);vm.runInContext(fs.readFileSync('dist/game.js','utf8'),box);
-box.handler=handler;vm.runInContext(`
+box.fsInstructionsHTML=fs.readFileSync('dist/index.html','utf8');box.handler=handler;vm.runInContext(`
 const chooseWaveTrait=rollWaveTrait;rollWaveTrait=()=>{s.waveTrait=null;};begin();for(let i=0;i<600;i++)update(1/60);draw();
 if(!Number.isFinite(hp)||enemies.length===0)throw Error('Combat simulation failed');
 for(let j=1;j<=6;j++){s.garden=j;enemies=[];spawn(true);let b=enemies[0];b.cool=0;update(.016);draw();b.hp=0;update(.016);if(s.garden!==j+1)throw Error('Boss progression failed '+j);}
@@ -19,7 +19,7 @@ clearArena();damagePetal(0,1e6);if(petalLife(0).hp!==0||petalLife(0).cool!==4)th
 spawnClock=100;for(let i=0;i<450;i++)update(.02);if(petalLife(0).cool!==0||petalLife(0).hp!==petalHP(s.loadout[0]))throw Error('Petal regrowth');
 for(let i=0;i<10;i++)addPetal(2,0);click({fuse:'2,0'});craftBatch(true);if(!item(2,1)||item(2,0).n!==0)throw Error('Fusion');
 clearArena();angle=0;shots=[{x:player.x+57,y:player.y,vx:0,vy:0,life:5,r:5}];const healthBefore=petalLife(0).hp;update(.001);if(shots.length!==1||petalLife(0).hp<healthBefore)throw Error('Projectiles must pass through petals without damaging them');
-shots[0].x=player.x;shots[0].y=player.y;hp=maxHP();const projectileHP=hp;update(.001);if(shots.length!==0||projectileHP-hp!==19)throw Error('Unblocked projectile must still damage flower');
+shots[0].x=player.x;shots[0].y=player.y;hp=maxHP();const projectileHP=hp;update(.001);if(shots.length!==0||projectileHP-hp!==28.5)throw Error('Unblocked projectile must still damage flower');
 console.log('PASS: inventory pause, equip limits, swap cooldown, break/regrowth, fusion and projectiles passing through petals');
 // Five-petal crafting protects equipped copies and creates no items with insufficient stock.
 s.bestLevel=1;s.research.slots=0;s.inventory=[{t:0,r:0,n:9}];s.loadout=Array.from({length:5},()=>({t:0,r:0}));recipe=[0,0];craftBatch(true);if(item(0,1))throw Error('Craft used equipped petals');addPetal(0,0);craftBatch(false);if(item(0,0).n!==5||item(0,1).n!==1)throw Error('Craft accounting');
@@ -194,8 +194,13 @@ clearArena();s.garden=1;s.wave=1;s.loadout=[{t:0,r:0}];keys={};hp=maxHP();
 const thornQueen={kind:1,hp:1000,max:1000,x:player.x-200,y:player.y,attackRound:0,damageScale:1};
 bossField(thornQueen,'thorns',player.x,player.y,40,0,2);const thornHP=hp;updateBossFields(.01);if(thornHP-hp!==28)throw Error('Queen ground thorns must deal double damage');
 bossFields=[];bossSpecial(thornQueen,200,0,200);if(shots.length!==3||shots.some(p=>p.damage!==38))throw Error('Queen thorn fans must deal double damage');
-bossFields=[];shots=[{...shots[0],x:player.x,y:player.y,vx:0,vy:0,owner:{}}];hp=maxHP();spawnClock=100;const fanHP=hp;update(.001);if(fanHP-hp!==38)throw Error('Queen projectile damage not applied');
-console.log('PASS: Queen thorn patches and thorn projectiles deal double damage');
+bossFields=[];shots=[{...shots[0],x:player.x,y:player.y,vx:0,vy:0,owner:{}}];hp=maxHP();spawnClock=100;const fanHP=hp;update(.001);if(fanHP-hp!==57)throw Error('Queen projectile damage not applied');
+console.log('PASS: Queen ground thorns deal double damage; all projectiles deal 50% more damage');
+showTab('instructions');running=true;paused=false;inventoryOpen=false;const beforeInstructions=elapsed;frame(2000);if(elapsed!==beforeInstructions)throw Error('Instructions must pause combat');
+$('instructions-inventory').onclick();if(!inventoryOpen)throw Error('Instructions inventory shortcut');toggleInventory(false);showTab('garden');
+const instructionsHTML=fsInstructionsHTML;
+if(!instructionsHTML.includes('data-tab="instructions"')||!instructionsHTML.includes('At the beginning of the game')||!instructionsHTML.includes('WASD / arrow keys'))throw Error('Instructions content missing');
+console.log('PASS: Instructions pauses combat, opens inventory, and includes beginner guidance and controls');
 save();console.log('PASS: combat, drawing, six boss transitions, inventory, XP, research rendering, rebirth and saving');
 `,box);
 

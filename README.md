@@ -75,3 +75,5 @@ Mossback Titan knockback now adds 5 base impact damage to its contact shoves and
 Enemy knockback resistance now grows with body size, maximum health, elite/champion tier, and boss status. Ramroot ignores half of this resistance while retaining its stronger base shove. Wounding a mob does not reduce its resistance.
 
 Queen of Thorns ground thorns and thorn projectiles now deal twice their previous damage. Enemy projectiles pass through petals without damaging or being blocked by them, and still hit the flower.
+
+All enemy projectile damage is increased by 50%; projectiles pass through petals. The Instructions tab explains experimenting with equipped petals at the start, movement, combat, inventory, crafting, progression, and dodging, and pauses combat while open.
