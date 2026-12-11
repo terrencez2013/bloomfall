@@ -81,3 +81,9 @@ All enemy projectile damage is increased by 50%; projectiles pass through petals
 Enemy projectiles have 3 health and lose one per successful player hit. They survive to multihit while overlapping the flower, respect the existing per-owner 0.2-second hit timer and additive combos, and break at zero health or expire normally. Three health dots show durability; petals still cannot block them.
 
 An Instructions shortcut now sits directly above Craft petals beside the arena. The guide emphasizes using inventory to experiment with loadouts and crafting to progress, with direct links to both and the movement, attack, guard, and survival controls.
+
+Rare loot and companions update:
+- Research now has a sidebar shortcut, Quick regrowth (5% faster reloads per level, capped at 50%), and Companion bond (+15% pet health/damage per level). Older saves receive the new research defaults.
+- Bonus rarity odds per successful roll: regular 2.5%, elite 3.5%, champion 5%, boss 7% (previously 15%, 18%, 25%, 35%). Rarity floors and roll counts remain intact. Strong special petal types have lower weights. The gallery displays exact per-kill type chances and conditional rarity percentages from the actual loot tables.
+- Every guardian independently rolls a 1% chance for its matching permanent Mob Wand. Equip one in Inventory to summon a weaker version of the boss (10% base health, weaker attacks, friendly special abilities). It revives 20 seconds after defeat. Wands and their selection persist through rebirth.
+- Natural spawns: 3% rare wildlife (Glasswing Bee, Sunscarab, Mooncap Spider) and 1% mini-bosses (Crystal Matriarch, Gilded Colossus, Lunar Widow), with at most one living mini-boss. They drop higher rarity loot and exclusively supply Mistglass (chill), Sunspike (extra damage), and Mooncap (summon healing). The nectar random-petal shop cannot produce exclusive petals.

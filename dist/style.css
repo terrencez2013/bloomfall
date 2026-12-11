@@ -37,3 +37,5 @@ header{background:#f6fae9;border-bottom-color:#c8dcad}
 #craft-stacks{padding:10px;gap:15px}
 
 .instructions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.instructions-start{border:2px solid #83a45f;background:#eef6df}.instructions-start p,.instructions-grid p,.controls-list{font-size:14px;line-height:1.7}.controls-list{margin:0}.controls-list dt{font-weight:800;margin-top:18px;color:#2d4839}.controls-list dd{margin:4px 0 16px}.instructions-grid h3,.instructions-start h3{font-size:20px}
+
+.wand-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid #a7bba0;border-radius:10px;padding:12px;margin:10px 0;background:#f0f6e7}.wand-card strong{flex:1;min-width:180px}.wand-card small{font-size:12px}.loot-list small{white-space:normal}.mob-card .loot-rate{font-size:12px;line-height:1.7}
